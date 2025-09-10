@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Cashflow Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #34495e;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .mobile-tab-switcher {
+            display: none;
+            background: #34495e;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .tab-switcher-btn {
+            width: 100%;
+            padding: 15px;
+            background: #34495e;
+            color: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tab-dropdown {
+            display: none;
+            background: #2c3e50;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .tab-dropdown.show {
+            display: block;
+        }
+
+        .tab-dropdown-item {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: white;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .tab-dropdown-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .tab-dropdown-item.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            background: transparent;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-tab.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .nav-tab:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .business-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .business-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            white-space: nowrap;
+        }
+
+        th:last-child, td:last-child {
+            position: sticky;
+            right: 0;
+            background: white;
+            border-left: 2px solid #f0f0f0;
+            z-index: 1;
+        }
+
+        th:last-child {
+            background: #f8f9fa;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-building {
+            background: #fee;
+            color: #c33;
+        }
+
+        .status-nearly {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-full {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .data-controls {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .data-controls h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .data-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                border-radius: 10px;
+                margin: 0;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+                margin-bottom: 8px;
+            }
+
+            .tab-content {
+                padding: 15px;
+            }
+
+            .form-section {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+                margin-bottom: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin: 15px 0;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+
+            .business-info {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .nav-tabs {
+                display: none;
+            }
+
+            .mobile-tab-switcher {
+                display: block;
+            }
+
+            .data-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .input-group input, .input-group select {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+
+            .input-group label {
+                font-size: 0.9rem;
+                margin-bottom: 6px;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            th, td {
+                padding: 8px 5px;
+            }
+
+            .business-card {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .data-controls {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .alert {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-value {
+                font-size: 1.3rem;
+            }
+
+            .stat-label {
+                font-size: 0.8rem;
+            }
+
+            table {
+                font-size: 0.7rem;
+            }
+
+            th, td {
+                padding: 6px 3px;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+            }
+
+            .nav-tab {
+                padding: 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Business Cashflow Tracker</h1>
+            <p>Clarity in CASH | Confidence in DECISIONS</p>
+            
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('setup')">🏢 Business Setup</button>
+                <button class="nav-tab" onclick="showTab('entry')">📊 Monthly Entry</button>
+                <button class="nav-tab" onclick="showTab('dashboard')">📈 Dashboard</button>
+                <button class="nav-tab" onclick="showTab('history')">📋 History</button>
+                <button class="nav-tab" onclick="showTab('settings')">⚙️ Settings</button>
+            </div>
+
+            <!-- Mobile Tab Switcher -->
+            <div class="mobile-tab-switcher">
+                <button class="tab-switcher-btn" onclick="toggleTabDropdown()">
+                    <span id="current-tab-name">🏢 Business Setup</span>
+                    <span id="dropdown-arrow">▼</span>
+                </button>
+                <div class="tab-dropdown" id="tab-dropdown">
+                    <button class="tab-dropdown-item active" onclick="selectMobileTab('setup', '🏢 Business Setup')">🏢 Business Setup</button>
+                    <button class="tab-dropdown-item" onclick="selectMobileTab('entry', '📊 Monthly Entry')">📊 Monthly Entry</button>
+                    <button class="tab-dropdown-item" onclick="selectMobileTab('dashboard', '📈 Dashboard')">📈 Dashboard</button>
+                    <button class="tab-dropdown-item" onclick="selectMobileTab('history', '📋 History')">📋 History</button>
+                    <button class="tab-dropdown-item" onclick="selectMobileTab('settings', '⚙️ Settings')">⚙️ Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Setup Tab -->
+        <div id="setup-tab" class="tab-content active">
+            <div class="data-controls">
+                <h3>📁 Data Management</h3>
+                <div class="data-actions">
+                    <button class="btn btn-primary" onclick="downloadData()">📥 Download Data</button>
+                    <input type="file" id="file-input" accept=".json" style="display: none;" onchange="loadData()">
+                    <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">📤 Load Data</button>
+                    <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+                </div>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                    Data is stored locally in your browser. Download to backup or transfer between devices.
+                </p>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">🏢 Setup Your Business</h2>
+                
+                <div id="setup-message"></div>
+                
+                <form id="business-setup-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="business_name">Business Name *</label>
+                            <input type="text" id="business_name" name="business_name" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="owner_name">Owner Name *</label>
+                            <input type="text" id="owner_name" name="owner_name" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="start_date">Business Start Date *</label>
+                            <input type="date" id="start_date" name="start_date" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Create Business Profile</button>
+                </form>
+            </div>
+
+            <!-- Existing Businesses -->
+            <div class="form-section">
+                <h2 class="section-title">📋 Existing Businesses</h2>
+                <div id="existing-businesses">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Entry Tab -->
+        <div id="entry-tab" class="tab-content">
+            <div id="current-business-info"></div>
+            
+            <div class="form-section">
+                <h2 class="section-title">📊 Monthly Financial Entry</h2>
+                
+                <div id="entry-message"></div>
+                
+                <form id="monthly-entry-form">
+                    <input type="hidden" id="selected_business_id" name="business_id">
+                    
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="record_month">Month/Year *</label>
+                            <input type="month" id="record_month" name="record_month" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="sales">Total Sales Revenue *</label>
+                            <input type="number" id="sales" name="sales" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="cogs">Cost of Goods Sold (COGS) *</label>
+                            <input type="number" id="cogs" name="cogs" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="opex">Operating Expenses (OPEX) *</label>
+                            <input type="number" id="opex" name="opex" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="emergency_balance">Current Emergency Fund Balance *</label>
+                            <input type="number" id="emergency_balance" name="emergency_balance" step="0.01" min="0" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="tax_balance">Current Tax Balance *</label>
+                            <input type="number" id="tax_balance" name="tax_balance" step="0.01" min="0" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="fia_balance">Current Future Investment Balance *</label>
+                            <input type="number" id="fia_balance" name="fia_balance" step="0.01" min="0" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="dividend_balance">Current Dividend Balance *</label>
+                            <input type="number" id="dividend_balance" name="dividend_balance" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Live Calculation Display -->
+                    <div id="live-calculation" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <h3 style="margin-bottom: 15px;">📋 Allocation Preview</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value" id="preview-profit">RM0</div>
+                                <div class="stat-label">Net Profit</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="preview-tax">RM0</div>
+                                <div class="stat-label"><span id="tax-label">Tax</span> (<span id="tax-pct">10</span>%)</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="preview-emergency">RM0</div>
+                                <div class="stat-label"><span id="emergency-label">Emergency Fund</span> (<span id="emergency-pct">30</span>%)</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="preview-fia">RM0</div>
+                                <div class="stat-label"><span id="fia-label">Future Investment</span> (<span id="fia-pct">10</span>%)</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="preview-dividend">RM0</div>
+                                <div class="stat-label"><span id="dividend-label">Dividend</span> (<span id="dividend-pct">50</span>%)</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Save Monthly Record</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard-tab" class="tab-content">
+            <div id="dashboard-business-info"></div>
+            <div id="dashboard-content">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="history-tab" class="tab-content">
+            <div id="history-business-info"></div>
+            <div id="history-content">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings-tab" class="tab-content">
+            <div class="form-section">
+                <h2 class="section-title">⚙️ Allocation Settings</h2>
+                
+                <div id="settings-message"></div>
+                
+                <form id="allocation-settings-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="tax_name">Tax Account Name</label>
+                            <input type="text" id="tax_name" name="tax_name" value="Tax" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="tax_percentage">Tax Percentage (%)</label>
+                            <input type="number" id="tax_percentage" name="tax_percentage" value="10" min="0" max="100" step="0.1" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="emergency_name">Emergency Account Name</label>
+                            <input type="text" id="emergency_name" name="emergency_name" value="Emergency Fund" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="emergency_percentage">Emergency Fund Percentage (%)</label>
+                            <input type="number" id="emergency_percentage" name="emergency_percentage" value="30" min="0" max="100" step="0.1" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="fia_name">Future Investment Account Name</label>
+                            <input type="text" id="fia_name" name="fia_name" value="FIA Account" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="fia_percentage">FI Base Percentage (%)</label>
+                            <input type="number" id="fia_percentage" name="fia_percentage" value="10" min="0" max="100" step="0.1" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="dividend_name">Dividend Account Name</label>
+                            <input type="text" id="dividend_name" name="dividend_name" value="Owner Dividend" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="dividend_percentage">Dividend Percentage (%)</label>
+                            <input type="number" id="dividend_percentage" name="dividend_percentage" value="50" min="0" max="100" step="0.1" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="emergency_months">Emergency Fund Target (Months of OPEX)</label>
+                            <input type="number" id="emergency_months" name="emergency_months" value="3" min="1" max="12" step="0.5" required>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning" style="margin: 20px 0;">
+                        <strong>Note:</strong> When Emergency Fund is fully funded (target months × OPEX), the Emergency Fund allocation will be redirected to the FIA Account automatically.
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-success">Save Allocation Settings</button>
+                        <button type="button" class="btn btn-primary" onclick="resetToDefaults()">Reset to Defaults</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">📊 Current Allocation Preview</h2>
+                <div id="settings-preview" class="stats-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Client-side storage using localStorage
+        class LocalStorage {
+            static get(key) {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : null;
+            }
+
+            static set(key, value) {
+                localStorage.setItem(key, JSON.stringify(value));
+            }
+
+            static remove(key) {
+                localStorage.removeItem(key);
+            }
+
+            static clear() {
+                localStorage.clear();
+            }
+        }
+
+        // Data management
+        let currentBusinessId = null;
+
+        // Initialize data structure
+        function initializeData() {
+            if (!LocalStorage.get('businesses')) {
+                LocalStorage.set('businesses', []);
+            }
+            if (!LocalStorage.get('monthly_records')) {
+                LocalStorage.set('monthly_records', []);
+            }
+            if (!LocalStorage.get('allocation_settings')) {
+                LocalStorage.set('allocation_settings', {
+                    tax_name: 'Tax',
+                    tax_percentage: 10,
+                    emergency_name: 'Emergency Fund',
+                    emergency_percentage: 30,
+                    emergency_months: 3,  // NEW: Added flexible months
+                    fia_name: 'Future Investment',
+                    fia_percentage: 10,
+                    dividend_name: 'Dividend',
+                    dividend_percentage: 50
+                });
+            }
+        }
+
+        // Settings management
+        function getSettings() {
+            return LocalStorage.get('allocation_settings') || {
+                tax_name: 'Tax',
+                tax_percentage: 10,
+                emergency_name: 'Emergency Fund',
+                emergency_percentage: 30,
+                emergency_months: 3,  // NEW: Added flexible months
+                fia_name: 'Future Investment',
+                fia_percentage: 10,
+                dividend_name: 'Dividend',
+                dividend_percentage: 50
+            };
+        }
+
+        function saveSettings(settings) {
+            LocalStorage.set('allocation_settings', settings);
+        }
+
+        // Utility functions
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-MY', {
+                style: 'currency',
+                currency: 'MYR'
+            }).format(amount || 0);
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long'
+            });
+        }
+
+        function generateId() {
+            return Date.now() + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Data export/import
+        function downloadData() {
+            const data = {
+                businesses: LocalStorage.get('businesses') || [],
+                monthly_records: LocalStorage.get('monthly_records') || [],
+                allocation_settings: LocalStorage.get('allocation_settings') || {},
+                exported_at: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `cashflow_data_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function loadData() {
+            const fileInput = document.getElementById('file-input');
+            const file = fileInput.files[0];
+            
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (data.businesses && data.monthly_records) {
+                        LocalStorage.set('businesses', data.businesses);
+                        LocalStorage.set('monthly_records', data.monthly_records);
+                        
+                        // Load settings if available
+                        if (data.allocation_settings) {
+                            LocalStorage.set('allocation_settings', data.allocation_settings);
+                        }
+                        
+                        showMessage('setup-message', 'Data loaded successfully!', 'success');
+                        loadExistingBusinesses();
+                    } else {
+                        throw new Error('Invalid file format');
+                    }
+                } catch (error) {
+                    showMessage('setup-message', 'Error loading file: ' + error.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+                LocalStorage.clear();
+                currentBusinessId = null;
+                initializeData();
+                loadExistingBusinesses();
+                showMessage('setup-message', 'All data cleared.', 'warning');
+            }
+        }
+
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-dropdown-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Update desktop tabs
+            const desktopTab = document.querySelector(`.nav-tab[onclick="showTab('${tabName}')"]`);
+            if (desktopTab) desktopTab.classList.add('active');
+            
+            // Update mobile dropdown
+            const mobileTab = document.querySelector(`.tab-dropdown-item[onclick*="'${tabName}'"]`);
+            if (mobileTab) mobileTab.classList.add('active');
+
+            if (tabName === 'entry') loadEntryTab();
+            if (tabName === 'dashboard') loadDashboard();
+            if (tabName === 'history') loadHistory();
+            if (tabName === 'settings') loadSettings();
+        }
+
+        // Mobile tab switcher functions
+        function toggleTabDropdown() {
+            const dropdown = document.getElementById('tab-dropdown');
+            const arrow = document.getElementById('dropdown-arrow');
+            
+            if (dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+                arrow.textContent = '▼';
+            } else {
+                dropdown.classList.add('show');
+                arrow.textContent = '▲';
+            }
+        }
+
+        function selectMobileTab(tabName, tabDisplayName) {
+            document.getElementById('current-tab-name').textContent = tabDisplayName;
+            showTab(tabName);
+            toggleTabDropdown(); // Close dropdown after selection
+        }
+
+        // Business setup
+        document.getElementById('business-setup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const businesses = LocalStorage.get('businesses') || [];
+            
+            const businessData = {
+                id: generateId(),
+                business_name: formData.get('business_name'),
+                owner_name: formData.get('owner_name'),
+                start_date: formData.get('start_date'),
+                created_at: new Date().toISOString()
+            };
+
+            businesses.push(businessData);
+            LocalStorage.set('businesses', businesses);
+            currentBusinessId = businessData.id;
+
+            showMessage('setup-message', 'Business profile created successfully!', 'success');
+            loadExistingBusinesses();
+            e.target.reset();
+        });
+
+        function loadExistingBusinesses() {
+            const container = document.getElementById('existing-businesses');
+            const businesses = LocalStorage.get('businesses') || [];
+            
+            if (businesses.length === 0) {
+                container.innerHTML = '<p style="color: #666;">No businesses created yet.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+
+            businesses.forEach(business => {
+                const businessCard = document.createElement('div');
+                businessCard.className = 'business-card';
+                businessCard.innerHTML = `
+                    <div class="business-info">
+                        <div>
+                            <h3>${business.business_name}</h3>
+                            <p>Owner: ${business.owner_name}</p>
+                            <p>Started: ${formatDate(business.start_date)}</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" onclick="selectBusiness('${business.id}')">
+                                Select Business
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteBusiness('${business.id}')" style="margin-left: 10px;">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(businessCard);
+            });
+        }
+
+        function selectBusiness(businessId) {
+            currentBusinessId = businessId;
+            const businesses = LocalStorage.get('businesses') || [];
+            const business = businesses.find(b => b.id === businessId);
+            
+            if (business) {
+                showMessage('setup-message', `Selected: ${business.business_name}`, 'success');
+                updateBusinessInfo(business);
+            }
+        }
+
+        function deleteBusiness(businessId) {
+            if (confirm('Are you sure you want to delete this business and all its records?')) {
+                const businesses = LocalStorage.get('businesses') || [];
+                const records = LocalStorage.get('monthly_records') || [];
+                
+                // Remove business
+                const updatedBusinesses = businesses.filter(b => b.id !== businessId);
+                // Remove related records
+                const updatedRecords = records.filter(r => r.business_id !== businessId);
+                
+                LocalStorage.set('businesses', updatedBusinesses);
+                LocalStorage.set('monthly_records', updatedRecords);
+                
+                if (currentBusinessId === businessId) {
+                    currentBusinessId = null;
+                }
+                
+                loadExistingBusinesses();
+                showMessage('setup-message', 'Business deleted successfully.', 'success');
+            }
+        }
+
+        function updateBusinessInfo(business) {
+            const infoHtml = `
+                <div class="business-card">
+                    <div class="business-info">
+                        <div>
+                            <h3>${business.business_name}</h3>
+                            <p>Owner: ${business.owner_name} | Started: ${formatDate(business.start_date)}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('current-business-info').innerHTML = infoHtml;
+            document.getElementById('dashboard-business-info').innerHTML = infoHtml;
+            document.getElementById('history-business-info').innerHTML = infoHtml;
+            
+            document.getElementById('selected_business_id').value = business.id;
+        }
+
+        // Monthly entry
+        function loadEntryTab() {
+            if (!currentBusinessId) {
+                showMessage('entry-message', 'Please select a business first from the Setup tab.', 'warning');
+                return;
+            }
+
+            const businesses = LocalStorage.get('businesses') || [];
+            const records = LocalStorage.get('monthly_records') || [];
+            const business = businesses.find(b => b.id === currentBusinessId);
+            const businessRecords = records.filter(r => r.business_id === currentBusinessId);
+            const settings = getSettings();
+            
+            // Set next required month
+            let nextMonth;
+            if (businessRecords.length === 0) {
+                nextMonth = business.start_date.substring(0, 7);
+            } else {
+                const sortedRecords = businessRecords.sort((a, b) => new Date(b.record_month) - new Date(a.record_month));
+                const lastRecord = sortedRecords[0];
+                const lastDate = new Date(lastRecord.record_month + '-01');
+                lastDate.setMonth(lastDate.getMonth() + 1);
+                nextMonth = lastDate.toISOString().substring(0, 7);
+            }
+            
+            document.getElementById('record_month').value = nextMonth;
+            
+            // Set previous emergency balance if available
+            if (businessRecords.length > 0) {
+                const sortedRecords = businessRecords.sort((a, b) => new Date(b.record_month) - new Date(a.record_month));
+                const lastRecord = sortedRecords[0];
+                
+                // Calculate what the balances should be after last month's allocation
+                const lastProfit = lastRecord.sales - lastRecord.cogs - lastRecord.opex;
+                const emergencyTarget = lastRecord.opex * settings.emergency_months;
+                const emergencyNeeded = Math.max(0, emergencyTarget - lastRecord.current_emergency_balance);
+                const isEmergencyFull = lastRecord.current_emergency_balance >= emergencyTarget;
+                
+                // Calculate allocations
+                const taxAllocation = lastProfit * (settings.tax_percentage / 100);
+                const dividendAllocation = lastProfit * (settings.dividend_percentage / 100);
+                
+                let emergencyAllocation = 0;
+                let fiaAllocation = 0;
+                
+                if (isEmergencyFull) {
+                    fiaAllocation = lastProfit * ((settings.emergency_percentage + settings.fia_percentage) / 100);
+                } else {
+                    emergencyAllocation = Math.min(lastProfit * (settings.emergency_percentage / 100), emergencyNeeded);
+                    fiaAllocation = lastProfit * (settings.fia_percentage / 100) + (lastProfit * (settings.emergency_percentage / 100) - emergencyAllocation);
+                }
+                
+                // Set calculated balances for next month
+                document.getElementById('emergency_balance').value = Math.round((lastRecord.current_emergency_balance + emergencyAllocation) * 100) / 100;
+                document.getElementById('tax_balance').value = Math.round(((lastRecord.current_tax_balance || 0) + taxAllocation) * 100) / 100;
+                document.getElementById('fia_balance').value = Math.round(((lastRecord.current_fia_balance || 0) + fiaAllocation) * 100) / 100;
+                document.getElementById('dividend_balance').value = Math.round(((lastRecord.current_dividend_balance || 0) + dividendAllocation) * 100) / 100;
+            }
+            
+            // Update labels with current settings
+            updateLiveCalculation();
+        }
+
+        // FIA calculation logic
+        function updateLiveCalculation() {
+            const settings = getSettings();
+            const sales = parseFloat(document.getElementById('sales').value) || 0;
+            const cogs = parseFloat(document.getElementById('cogs').value) || 0;
+            const opex = parseFloat(document.getElementById('opex').value) || 0;
+            const emergencyBalance = parseFloat(document.getElementById('emergency_balance').value) || 0;
+
+            const netProfit = sales - cogs - opex;
+            
+            // FIX: Only calculate emergency target if OPEX > 0
+            let emergencyTarget = 0;
+            let emergencyNeeded = 0;
+            let isEmergencyFull = false;
+            
+            if (opex > 0) {
+                emergencyTarget = opex * settings.emergency_months;
+                emergencyNeeded = Math.max(0, emergencyTarget - emergencyBalance);
+                isEmergencyFull = emergencyBalance >= emergencyTarget;
+            } else {
+                // If no OPEX entered, treat emergency as needing funding
+                emergencyNeeded = netProfit * (settings.emergency_percentage / 100);
+                isEmergencyFull = false;
+            }
+
+            let taxAmount = netProfit * (settings.tax_percentage / 100);
+            let emergencyAmount = 0;
+            let fiaAmount = 0;
+            let dividendAmount = netProfit * (settings.dividend_percentage / 100);
+            let emergencyPct = settings.emergency_percentage;
+            let fiaPct = settings.fia_percentage;
+
+            if (isEmergencyFull && opex > 0) {
+                // Emergency is full, redirect to FIA
+                emergencyAmount = 0;
+                fiaAmount = netProfit * ((settings.emergency_percentage + settings.fia_percentage) / 100);
+                emergencyPct = 0;
+                fiaPct = settings.emergency_percentage + settings.fia_percentage;
+            } else {
+                // Emergency needs funding (normal allocation)
+                if (opex > 0) {
+                    emergencyAmount = Math.min(netProfit * (settings.emergency_percentage / 100), emergencyNeeded);
+                } else {
+                    emergencyAmount = netProfit * (settings.emergency_percentage / 100);
+                }
+                
+                fiaAmount = netProfit * (settings.fia_percentage / 100);
+                
+                // Add any unused emergency allocation to FIA (only when OPEX > 0)
+                if (opex > 0) {
+                    const unusedEmergency = (netProfit * (settings.emergency_percentage / 100)) - emergencyAmount;
+                    fiaAmount += unusedEmergency;
+                }
+                
+                if (netProfit > 0) {
+                    emergencyPct = Math.round(emergencyAmount / netProfit * 100);
+                    fiaPct = Math.round(fiaAmount / netProfit * 100);
+                }
+            }
+
+            // Update preview
+            document.getElementById('preview-profit').textContent = formatCurrency(netProfit);
+            document.getElementById('preview-tax').textContent = formatCurrency(taxAmount);
+            document.getElementById('preview-emergency').textContent = formatCurrency(emergencyAmount);
+            document.getElementById('preview-fia').textContent = formatCurrency(fiaAmount);
+            document.getElementById('preview-dividend').textContent = formatCurrency(dividendAmount);
+            
+            // Update labels and percentages
+            document.getElementById('tax-label').textContent = settings.tax_name;
+            document.getElementById('tax-pct').textContent = settings.tax_percentage;
+            document.getElementById('emergency-label').textContent = settings.emergency_name;
+            document.getElementById('emergency-pct').textContent = emergencyPct;
+            document.getElementById('fia-label').textContent = settings.fia_name;
+            document.getElementById('fia-pct').textContent = fiaPct;
+            document.getElementById('dividend-label').textContent = settings.dividend_name;
+            document.getElementById('dividend-pct').textContent = settings.dividend_percentage;
+        }
+
+        // Add live calculation listeners
+        ['sales', 'cogs', 'opex', 'emergency_balance', 'tax_balance', 'fia_balance', 'dividend_balance'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateLiveCalculation);
+        });
+
+        // Monthly entry form submission
+        document.getElementById('monthly-entry-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const records = LocalStorage.get('monthly_records') || [];
+            const settings = getSettings();
+            
+            const recordData = {
+                id: generateId(),
+                business_id: formData.get('business_id'),
+                record_month: formData.get('record_month'),
+                sales: parseFloat(formData.get('sales')),
+                cogs: parseFloat(formData.get('cogs')),
+                opex: parseFloat(formData.get('opex')),
+                current_emergency_balance: parseFloat(formData.get('emergency_balance')),
+                current_tax_balance: parseFloat(formData.get('tax_balance')),
+                current_fia_balance: parseFloat(formData.get('fia_balance')),
+                current_dividend_balance: parseFloat(formData.get('dividend_balance')),
+                created_at: new Date().toISOString()
+            };
+
+            // Check for duplicate month
+            const existingRecord = records.find(r => 
+                r.business_id === recordData.business_id && 
+                r.record_month === recordData.record_month
+            );
+
+            if (existingRecord) {
+                if (confirm('A record for this month already exists. Do you want to update it?')) {
+                    // Update existing record
+                    const index = records.indexOf(existingRecord);
+                    records[index] = { ...existingRecord, ...recordData, updated_at: new Date().toISOString() };
+                } else {
+                    return;
+                }
+            } else {
+                // Add new record
+                records.push(recordData);
+            }
+
+            LocalStorage.set('monthly_records', records);
+
+            showMessage('entry-message', 'Monthly record saved successfully!', 'success');
+            
+            // Set up for next month
+            const nextMonth = new Date(recordData.record_month + '-01');
+            nextMonth.setMonth(nextMonth.getMonth() + 1);
+            document.getElementById('record_month').value = nextMonth.toISOString().substring(0, 7);
+            
+            // Update emergency balance for next month based on custom allocation settings
+            const netProfit = recordData.sales - recordData.cogs - recordData.opex;
+            const emergencyTarget = recordData.opex * settings.emergency_months;
+            const emergencyNeeded = Math.max(0, emergencyTarget - recordData.current_emergency_balance);
+            const isEmergencyFull = recordData.current_emergency_balance >= emergencyTarget;
+
+            // Calculate allocations
+            const taxAllocation = netProfit * (settings.tax_percentage / 100);
+            const dividendAllocation = netProfit * (settings.dividend_percentage / 100);
+
+            let emergencyAllocation = 0;
+            let fiaAllocation = 0;
+
+            if (isEmergencyFull) {
+                fiaAllocation = netProfit * ((settings.emergency_percentage + settings.fia_percentage) / 100);
+            } else {
+                emergencyAllocation = Math.min(netProfit * (settings.emergency_percentage / 100), emergencyNeeded);
+                fiaAllocation = netProfit * (settings.fia_percentage / 100) + (netProfit * (settings.emergency_percentage / 100) - emergencyAllocation);
+            }
+
+            // Set calculated balances for next month
+            document.getElementById('emergency_balance').value = Math.round((recordData.current_emergency_balance + emergencyAllocation) * 100) / 100;
+            document.getElementById('tax_balance').value = Math.round((recordData.current_tax_balance + taxAllocation) * 100) / 100;
+            document.getElementById('fia_balance').value = Math.round((recordData.current_fia_balance + fiaAllocation) * 100) / 100;
+            document.getElementById('dividend_balance').value = Math.round((recordData.current_dividend_balance + dividendAllocation) * 100) / 100;
+            
+            // Clear other fields
+            ['sales', 'cogs', 'opex'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            
+            updateLiveCalculation();
+        });
+
+        function loadDashboard() {
+            if (!currentBusinessId) {
+                document.getElementById('dashboard-content').innerHTML = '<div class="alert alert-warning">Please select a business first.</div>';
+                return;
+            }
+
+            const records = LocalStorage.get('monthly_records') || [];
+            const businessRecords = records.filter(r => r.business_id === currentBusinessId);
+            
+            if (businessRecords.length === 0) {
+                document.getElementById('dashboard-content').innerHTML = '<div class="alert alert-warning">No records found. Please add monthly data first.</div>';
+                return;
+            }
+
+            const settings = getSettings();
+            
+            // Calculate totals and averages using custom settings
+            let totalSales = 0, totalProfit = 0, totalTax = 0, totalEmergency = 0, totalFIA = 0, totalDividend = 0;
+            
+            businessRecords.forEach(record => {
+                const profit = record.sales - record.cogs - record.opex;
+                const emergencyTarget = record.opex * settings.emergency_months;
+                const emergencyNeeded = Math.max(0, emergencyTarget - record.current_emergency_balance);
+                const isEmergencyFull = record.current_emergency_balance >= emergencyTarget;
+                
+                totalSales += record.sales;
+                totalProfit += profit;
+                totalTax += profit * (settings.tax_percentage / 100);
+                totalDividend += profit * (settings.dividend_percentage / 100);
+                
+                if (isEmergencyFull) {
+                    totalFIA += profit * ((settings.emergency_percentage + settings.fia_percentage) / 100);
+                } else {
+                    const emergencyAmount = Math.min(profit * (settings.emergency_percentage / 100), emergencyNeeded);
+                    totalEmergency += emergencyAmount;
+                    totalFIA += profit * (settings.fia_percentage / 100) + (profit * (settings.emergency_percentage / 100) - emergencyAmount);
+                }
+            });
+
+            const avgProfitMargin = totalSales > 0 ? Math.round(totalProfit/totalSales*100) : 0;
+
+            const dashboardHtml = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">${formatCurrency(totalSales)}</div>
+                        <div class="stat-label">Total Sales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${formatCurrency(totalProfit)}</div>
+                        <div class="stat-label">Total Profit</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${avgProfitMargin}%</div>
+                        <div class="stat-label">Avg Profit Margin</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${businessRecords.length}</div>
+                        <div class="stat-label">Months Tracked</div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">💰 Total Allocations</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">${formatCurrency(totalTax)}</div>
+                            <div class="stat-label">${settings.tax_name}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${formatCurrency(totalEmergency)}</div>
+                            <div class="stat-label">${settings.emergency_name}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${formatCurrency(totalFIA)}</div>
+                            <div class="stat-label">${settings.fia_name}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${formatCurrency(totalDividend)}</div>
+                            <div class="stat-label">${settings.dividend_name}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('dashboard-content').innerHTML = dashboardHtml;
+        }
+
+        function loadHistory() {
+            if (!currentBusinessId) {
+                document.getElementById('history-content').innerHTML = '<div class="alert alert-warning">Please select a business first.</div>';
+                return;
+            }
+
+            const records = LocalStorage.get('monthly_records') || [];
+            const businessRecords = records
+                .filter(r => r.business_id === currentBusinessId)
+                .sort((a, b) => new Date(b.record_month) - new Date(a.record_month));
+
+            if (businessRecords.length === 0) {
+                document.getElementById('history-content').innerHTML = '<div class="alert alert-warning">No records found.</div>';
+                return;
+            }
+
+            const settings = getSettings();
+            let tableRows = '';
+            businessRecords.forEach(record => {
+                const profit = record.sales - record.cogs - record.opex;
+                const emergencyTarget = record.opex * settings.emergency_months;
+                const emergencyStatus = record.current_emergency_balance >= emergencyTarget ? 'full' : 
+                                      record.current_emergency_balance >= emergencyTarget * 0.8 ? 'nearly' : 'building';
+                
+                // Calculate allocations using current settings
+                const emergencyNeeded = Math.max(0, emergencyTarget - record.current_emergency_balance);
+                const isEmergencyFull = record.current_emergency_balance >= emergencyTarget;
+                
+                let emergencyAmount = 0, fiaAmount = 0;
+                if (isEmergencyFull) {
+                    fiaAmount = profit * ((settings.emergency_percentage + settings.fia_percentage) / 100);
+                } else {
+                    emergencyAmount = Math.min(profit * (settings.emergency_percentage / 100), emergencyNeeded);
+                    fiaAmount = profit * (settings.fia_percentage / 100) + (profit * (settings.emergency_percentage / 100) - emergencyAmount);
+                }
+                
+                tableRows += `
+                    <tr>
+                        <td>${formatDate(record.record_month)}</td>
+                        <td>${formatCurrency(record.sales)}</td>
+                        <td>${formatCurrency(record.cogs)}</td>
+                        <td>${formatCurrency(record.opex)}</td>
+                        <td>${formatCurrency(profit)}</td>
+                        <td>${formatCurrency(emergencyAmount)}</td>
+                        <td>${formatCurrency(fiaAmount)}</td>
+                        <td>${formatCurrency(record.current_emergency_balance)}</td>
+                        <td>${formatCurrency(record.current_tax_balance || 0)}</td>         <!-- NEW -->
+                        <td>${formatCurrency(record.current_fia_balance || 0)}</td>         <!-- NEW -->
+                        <td>${formatCurrency(record.current_dividend_balance || 0)}</td>    <!-- NEW -->
+                        <td><span class="status-badge status-${emergencyStatus}">
+                            ${emergencyStatus === 'full' ? 'Fully Funded' : 
+                            emergencyStatus === 'nearly' ? 'Nearly Full' : 'Building'}
+                        </span></td>
+                        <td>
+                            <button class="btn btn-danger" onclick="deleteRecord('${record.id}')" style="padding: 5px 10px; font-size: 0.8rem;">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            const historyHtml = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Sales</th>
+                                <th>COGS</th>
+                                <th>OPEX</th>
+                                <th>Net Profit</th>
+                                <th>${settings.emergency_name} Alloc.</th>
+                                <th>${settings.fia_name} Allocation</th>
+                                <th>${settings.emergency_name} Balance</th>
+                                <th>${settings.tax_name} Balance</th>           <!-- NEW -->
+                                <th>${settings.fia_name} Balance</th>           <!-- NEW -->
+                                <th>${settings.dividend_name} Balance</th>      <!-- NEW -->
+                                <th>Emergency Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${tableRows}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            document.getElementById('history-content').innerHTML = historyHtml;
+        }
+
+        // Settings tab functions
+        function loadSettings() {
+            const settings = getSettings();
+            
+            // Ensure emergency_months exists (for backward compatibility)
+            if (!settings.emergency_months) {
+                settings.emergency_months = 3;
+                saveSettings(settings);
+            }
+            
+            // Populate form with current settings
+            document.getElementById('tax_name').value = settings.tax_name;
+            document.getElementById('tax_percentage').value = settings.tax_percentage;
+            document.getElementById('emergency_name').value = settings.emergency_name;
+            document.getElementById('emergency_percentage').value = settings.emergency_percentage;
+            document.getElementById('emergency_months').value = settings.emergency_months;  // NEW
+            document.getElementById('fia_name').value = settings.fia_name;
+            document.getElementById('fia_percentage').value = settings.fia_percentage;
+            document.getElementById('dividend_name').value = settings.dividend_name;
+            document.getElementById('dividend_percentage').value = settings.dividend_percentage;
+            
+            updateSettingsPreview();
+        }
+
+        function updateSettingsPreview() {
+            const settings = getSettings();
+            
+            const previewHtml = `
+                <div class="stat-card">
+                    <div class="stat-value">${settings.tax_percentage}%</div>
+                    <div class="stat-label">${settings.tax_name}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${settings.emergency_percentage}%</div>
+                    <div class="stat-label">${settings.emergency_name}<br><small>(${settings.emergency_months || 3} months target)</small></div>  <!-- NEW: shows months -->
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${settings.fia_percentage}%</div>
+                    <div class="stat-label">${settings.fia_name}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${settings.dividend_percentage}%</div>
+                    <div class="stat-label">${settings.dividend_name}</div>
+                </div>
+            `;
+            
+            document.getElementById('settings-preview').innerHTML = previewHtml;
+        }
+
+        function resetToDefaults() {
+            if (confirm('Reset all allocation settings to defaults?')) {
+                const defaultSettings = {
+                    tax_name: 'Tax',
+                    tax_percentage: 10,
+                    emergency_name: 'Emergency Fund',
+                    emergency_percentage: 30,
+                    emergency_months: 3,  // NEW: Added to defaults
+                    fia_name: 'Future Investment',
+                    fia_percentage: 10,
+                    dividend_name: 'Dividend',
+                    dividend_percentage: 50
+                };
+                
+                saveSettings(defaultSettings);
+                loadSettings();
+                showMessage('settings-message', 'Settings reset to defaults successfully!', 'success');
+            }
+        }
+
+        // Settings form submission
+        document.getElementById('allocation-settings-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const settings = {
+                tax_name: formData.get('tax_name'),
+                tax_percentage: parseFloat(formData.get('tax_percentage')),
+                emergency_name: formData.get('emergency_name'),
+                emergency_percentage: parseFloat(formData.get('emergency_percentage')),
+                emergency_months: parseFloat(formData.get('emergency_months')), // ADD THIS
+                fia_name: formData.get('fia_name'),
+                fia_percentage: parseFloat(formData.get('fia_percentage')),
+                dividend_name: formData.get('dividend_name'),
+                dividend_percentage: parseFloat(formData.get('dividend_percentage'))
+            };
+            
+            // Validate total percentage doesn't exceed 100%
+            const totalPercentage = settings.tax_percentage + settings.emergency_percentage + 
+                                   settings.fia_percentage + settings.dividend_percentage;
+            
+            if (totalPercentage > 100) {
+                showMessage('settings-message', `Total percentage (${totalPercentage}%) exceeds 100%. Please adjust the values.`, 'error');
+                return;
+            }
+            
+            saveSettings(settings);
+            updateSettingsPreview();
+            updateLiveCalculation(); // Update live calculation if on entry tab
+            showMessage('settings-message', 'Allocation settings saved successfully!', 'success');
+        });
+
+        function deleteRecord(recordId) {
+            if (confirm('Are you sure you want to delete this record?')) {
+                const records = LocalStorage.get('monthly_records') || [];
+                const updatedRecords = records.filter(r => r.id !== recordId);
+                LocalStorage.set('monthly_records', updatedRecords);
+                loadHistory();
+            }
+        }
+
+        function showMessage(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            loadExistingBusinesses();
+            
+            // Auto-select first business if available
+            const businesses = LocalStorage.get('businesses') || [];
+            if (businesses.length > 0 && !currentBusinessId) {
+                selectBusiness(businesses[0].id);
+            }
+            
+            // Initialize live calculation labels
+            updateLiveCalculation();
+        });
+    </script>
+</body>
+</html>
